@@ -1,0 +1,5 @@
+[source.crates-io]
+replace-with = "frozen"
+
+[source.frozen]
+registry = "file:///playground/crates.io-index-archive-snapshot-2020-11-20/"

@@ -1,5 +1,5 @@
 #![feature(proc_macro_span, proc_macro_diagnostic)]
-#![feature(crate_visibility_modifier)]
+
 #![recursion_limit="256"]
 
 //! # Rocket Contrib - Code Generation
