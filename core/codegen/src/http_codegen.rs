@@ -8,25 +8,25 @@ use attribute::segments::{parse_segments, parse_data_segment, Segment, Kind};
 use proc_macro_ext::StringLit;
 
 #[derive(Debug)]
-crate struct ContentType(crate http::ContentType);
+crate struct ContentType(pub(crate) http::ContentType);
 
 #[derive(Debug)]
-crate struct Status(crate http::Status);
+crate struct Status(pub(crate) http::Status);
 
 #[derive(Debug)]
-crate struct MediaType(crate http::MediaType);
+crate struct MediaType(pub(crate) http::MediaType);
 
 #[derive(Debug)]
-crate struct Method(crate http::Method);
+crate struct Method(pub(crate) http::Method);
 
 #[derive(Debug)]
-crate struct Origin(crate http::uri::Origin<'static>);
+crate struct Origin(pub(crate) http::uri::Origin<'static>);
 
 #[derive(Clone, Debug)]
-crate struct DataSegment(crate Segment);
+crate struct DataSegment(pub(crate) Segment);
 
 #[derive(Clone, Debug)]
-crate struct Optional<T>(crate Option<T>);
+crate struct Optional<T>(pub(crate) Option<T>);
 
 impl FromMeta for StringLit {
     fn from_meta(meta: MetaItem) -> Result<Self> {
