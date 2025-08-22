@@ -1,7 +1,7 @@
 #![allow(incomplete_features)]
 #![feature(specialization)]
 #![feature(decl_macro)]
-#![feature(try_trait)]
+#![feature(try_trait_v2)]
 #![feature(never_type)]
 #![feature(proc_macro_hygiene)]
 

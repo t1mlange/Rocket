@@ -81,7 +81,7 @@
 //! `None`.
 
 use std::fmt;
-use std::ops::Try;
+use std::ops::{Try, ControlFlow, FromResidual};
 
 use yansi::{Paint, Color};
 
@@ -603,28 +603,49 @@ impl<S, E, F> Outcome<S, E, F> {
     }
 }
 
+impl<S, E, F> FromResidual for Outcome<S, E, F> {
+    fn from_residual(residual: Result<F, E>) -> Self {
+        match residual {
+            Ok(val) => Outcome::Forward(val),
+            Err(val) => Outcome::Failure(val)
+        }
+    }
+}
+
 impl<S, E, F> Try for Outcome<S, E, F> {
-    type Ok = S;
-    type Error = Result<F, E>;
+    type Output = S;
+    type Residual = Result<F, E>;
 
-    fn into_result(self) -> Result<Self::Ok, Self::Error> {
+    fn from_output(output: Self::Output) -> Self {
+        Success(output)
+    }
+
+    fn branch(self) -> ControlFlow<Self::Residual, Self::Output> {
         match self {
-            Success(val) => Ok(val),
-            Forward(val) => Err(Ok(val)),
-            Failure(val) => Err(Err(val)),
+            Outcome::Success(val) => ControlFlow::Continue(val),
+            Outcome::Forward(val) => ControlFlow::Break(Ok(val)),
+            Outcome::Failure(val) => ControlFlow::Break(Err(val))
         }
     }
 
-    fn from_error(val: Self::Error) -> Self {
-        match val {
-            Ok(val) => Forward(val),
-            Err(val) => Failure(val),
-        }
-    }
+    // fn into_result(self) -> Result<Self::Ok, Self::Error> {
+    //     match self {
+    //         Success(val) => Ok(val),
+    //         Forward(val) => Err(Ok(val)),
+    //         Failure(val) => Err(Err(val)),
+    //     }
+    // }
 
-    fn from_ok(val: Self::Ok) -> Self {
-        Success(val)
-    }
+    // fn from_error(val: Self::Error) -> Self {
+    //     match val {
+    //         Ok(val) => Forward(val),
+    //         Err(val) => Failure(val),
+    //     }
+    // }
+
+    // fn from_ok(val: Self::Ok) -> Self {
+    //     Success(val)
+    // }
 }
 
 impl<S, E, F> fmt::Debug for Outcome<S, E, F> {
